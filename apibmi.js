@@ -1,10 +1,10 @@
-const express = require("express");
-const cors = require("cors");
+const express = require("express")
+const cors = require("cors")
 
-const app = express();
+const app = express()
 
-app.use(express.json());
-app.use(cors());
+app.use(express.json())
+app.use(cors())
 
 app.get("/" , (req,res) => {
     const height = parseFloat(req.query.height)
@@ -31,15 +31,15 @@ app.get("/" , (req,res) => {
     let Yourbmi = ""
 
     if (bmi < 18.5) {
-       Yourbmi  = "Underweight";
+       Yourbmi  = "Underweight"
     } else if (bmi < 24.9) {
-        Yourbmi  = "Normal";
+        Yourbmi  = "Normal"
     } else if (bmi < 29.9) {
-        Yourbmi  = "Overweight";
+        Yourbmi  = "Overweight"
     } else if (bmi < 34.9) {
-        Yourbmi  = "Obese";
+        Yourbmi  = "Obese"
     } else {
-        Yourbmi  = "Extremely Obese";
+        Yourbmi  = "Extremely Obese"
     }
 
     res.json({
@@ -51,5 +51,5 @@ app.get("/" , (req,res) => {
 })  
 
     app.listen(3000, () => {
-    console.log("server start");
+    console.log("server start")
 });
